@@ -15,6 +15,7 @@ public class Book {
     private Author author;
 
     @OneToMany(mappedBy = "book", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
+    @OrderColumn(name = "chapters_order")
     private List<Chapter> chapters = new ArrayList<>();
 
     protected Book() {}

@@ -16,6 +16,7 @@ public class Author {
             fetch = FetchType.LAZY,
             cascade = {CascadeType.PERSIST, CascadeType.REMOVE},
             orphanRemoval = true)
+    @OrderColumn(name = "books_order")
     private List<Book> books = new ArrayList<>();
 
     protected Author() {}

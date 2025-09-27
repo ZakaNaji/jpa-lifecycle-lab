@@ -81,7 +81,7 @@ public class LabService {
     @Transactional(readOnly = true)
     public Author loadAuthorLazy(Long id) {
         // TODO[LAZY-1]: Use repository method that triggers lazy later
-        return authorRepository.findById(id).orElseThrow();
+        return authorRepository.loadAuthorDeep(id).orElseThrow();
     }
 
     /**
