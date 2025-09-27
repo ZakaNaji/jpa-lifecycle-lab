@@ -1,0 +1,54 @@
+package com.example.jpalab;
+
+import com.example.jpalab.domain.Author;
+import com.example.jpalab.repo.AuthorRepository;
+import com.example.jpalab.repo.BookRepository;
+import com.example.jpalab.service.LabService;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Optional;
+
+/**
+ * Optional runner for manual experiments.
+ * Enable one block at a time to observe logs.
+ */
+@Configuration
+public class LabRunnerConfig {
+    private final AuthorRepository authorRepository;
+    private final BookRepository bookRepository;
+
+    public LabRunnerConfig(AuthorRepository authorRepository, BookRepository bookRepository) {
+        this.authorRepository = authorRepository;
+        this.bookRepository = bookRepository;
+    }
+
+    @Bean
+    CommandLineRunner demo(LabService lab) {
+        return args -> {
+            exercice1(lab);
+            // --- EX-2 ---
+            // var author = lab.loadAuthorLazy(id);
+            // System.out.println("Returned author: " + author);
+            // // Simulate outside-tx access:
+            // System.out.println("Books size (may trigger LazyInitializationException here): " + author.getBooks().size());
+
+            // --- EX-3 ---
+            // lab.renameAuthor(id, "U.K. Le Guin");
+
+            // --- EX-5 ---
+            // lab.removeOneBook(id);
+        };
+    }
+
+    public void exercice1(LabService lab) {
+        // --- EX-1 ---
+        System.out.println("--- EX-1 ---");
+        Long id = lab.createAuthorGraph_NoEagerLoads();
+
+        //Test deleteing the author:
+        authorRepository.removeAuthorsById(id);
+    }
+}
