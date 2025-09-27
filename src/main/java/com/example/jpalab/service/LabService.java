@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class LabService {
@@ -56,6 +57,18 @@ public class LabService {
         em.flush();
 
         return a.getId();
+    }
+
+    @Transactional
+    public void removeLastBookFromAuthor(Long authorId) {
+        Optional<Author> optionalAuthor = authorRepository.findById(authorId);
+        if (optionalAuthor.isPresent()) {
+            Author author = optionalAuthor.get();
+            List<Book> books = author.getBooks();
+            var lastBook = books.get(books.size()-1);
+            author.removeBook(lastBook);
+            authorRepository.save(author);
+        }
     }
 
     /**

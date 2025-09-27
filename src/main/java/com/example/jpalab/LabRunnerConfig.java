@@ -49,6 +49,7 @@ public class LabRunnerConfig {
         Long id = lab.createAuthorGraph_NoEagerLoads();
 
         //Test deleteing the author:
-        authorRepository.removeAuthorsById(id);
+        System.out.println("DELETE TEST");
+        lab.removeLastBookFromAuthor(id);
     }
 }

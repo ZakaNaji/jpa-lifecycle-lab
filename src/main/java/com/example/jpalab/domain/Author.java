@@ -12,7 +12,10 @@ public class Author {
     private String name;
 
     // TODO[REL-1]: Decide cascade/orphanRemoval strategy you want to exercise
-    @OneToMany(mappedBy = "author", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
+    @OneToMany(mappedBy = "author",
+            fetch = FetchType.LAZY,
+            cascade = {CascadeType.PERSIST, CascadeType.REMOVE},
+            orphanRemoval = true)
     private List<Book> books = new ArrayList<>();
 
     protected Author() {}
