@@ -95,8 +95,9 @@ public class LabService {
         Author a = authorRepository.findById(id).orElseThrow();
         a.setName(newName);
         // TODO[FLUSH-1]: Uncomment one of the following and observe SQL
-        // em.flush();
-        // long n = authorRepository.count(); // triggers flush in AUTO
+        //em.flush();
+        System.out.println("accessing the count will forcea flush, in order to get new updated data ");
+        long n = authorRepository.count(); // triggers flush in AUTO
     }
 
     /**

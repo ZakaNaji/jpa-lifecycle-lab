@@ -40,17 +40,12 @@ public class LabRunnerConfig {
         return args -> {
             Long id = exercice1(lab);
 
+            // --- EX-2 ---
             //ex2(lab, id);
 
-            //testBook();
-            // --- EX-2 ---
-            // var author = lab.loadAuthorLazy(id);
-            // System.out.println("Returned author: " + author);
-            // // Simulate outside-tx access:
-            // System.out.println("Books size (may trigger LazyInitializationException here): " + author.getBooks().size());
-
             // --- EX-3 ---
-            // lab.renameAuthor(id, "U.K. Le Guin");
+            System.out.println("Ex-3: ");
+            lab.renameAuthor(id, "U.K. Le Guin");
 
             // --- EX-5 ---
             // lab.removeOneBook(id);
