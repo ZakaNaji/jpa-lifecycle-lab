@@ -90,7 +90,7 @@ public class LabService {
      * - TODO[FLUSH-1]: Show when UPDATE is issued (before commit? before a following query? only on commit?).
      *   Use em.flush(), or issue a count query to trigger flush with FlushMode.AUTO.
      */
-    //@Transactional
+    @Transactional
     public void renameAuthor(Long id, String newName) {
         Author a = authorRepository.findById(id).orElseThrow();
         a.setName(newName);
@@ -114,8 +114,10 @@ public class LabService {
     @Transactional
     public Author reattachWithMerge(Author detached, String newName) {
         // TODO[MERGE-1]: Use em.merge(detached) correctly; set newName on the MANAGED instance.
-        // return managed;
-        return detached; // placeholder
+        //em.persist(detached); => causes an error
+        Author managed = em.merge(detached);
+        managed.setName(newName);
+        return managed;
     }
 
     /**

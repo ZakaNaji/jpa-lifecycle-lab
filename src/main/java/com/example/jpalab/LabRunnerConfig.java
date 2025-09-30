@@ -1,5 +1,6 @@
 package com.example.jpalab;
 
+import com.example.jpalab.domain.Author;
 import com.example.jpalab.domain.test.Genre;
 import com.example.jpalab.domain.test.TestBook;
 import com.example.jpalab.domain.test.TestBookId;
@@ -44,8 +45,12 @@ public class LabRunnerConfig {
             //ex2(lab, id);
 
             // --- EX-3 ---
-            System.out.println("Ex-3: ");
-            lab.renameAuthor(id, "U.K. Le Guin");
+            //lab.renameAuthor(id, "U.K. Le Guin");
+
+            //--- EX-4 ---
+            System.out.println("Ex-4: ");
+            Author detachedAuthor = lab.getDetachedAuthor(id);
+            lab.reattachWithMerge(detachedAuthor, "U.K. Le Guin");
 
             // --- EX-5 ---
             // lab.removeOneBook(id);
