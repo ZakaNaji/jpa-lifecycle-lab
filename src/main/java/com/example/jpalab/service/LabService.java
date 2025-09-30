@@ -90,12 +90,12 @@ public class LabService {
      * - TODO[FLUSH-1]: Show when UPDATE is issued (before commit? before a following query? only on commit?).
      *   Use em.flush(), or issue a count query to trigger flush with FlushMode.AUTO.
      */
-    @Transactional
+    //@Transactional
     public void renameAuthor(Long id, String newName) {
         Author a = authorRepository.findById(id).orElseThrow();
         a.setName(newName);
         // TODO[FLUSH-1]: Uncomment one of the following and observe SQL
-        //em.flush();
+        em.flush();
         System.out.println("accessing the count will forcea flush, in order to get new updated data ");
         long n = authorRepository.count(); // triggers flush in AUTO
     }
