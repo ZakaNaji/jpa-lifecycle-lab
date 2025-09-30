@@ -48,12 +48,12 @@ public class LabRunnerConfig {
             //lab.renameAuthor(id, "U.K. Le Guin");
 
             //--- EX-4 ---
-            System.out.println("Ex-4: ");
-            Author detachedAuthor = lab.getDetachedAuthor(id);
-            lab.reattachWithMerge(detachedAuthor, "U.K. Le Guin");
+            //Author detachedAuthor = lab.getDetachedAuthor(id);
+            //lab.reattachWithMerge(detachedAuthor, "U.K. Le Guin");
 
             // --- EX-5 ---
-            // lab.removeOneBook(id);
+            System.out.println("Ex-5: ");
+            lab.removeOneBook(id);
         };
     }
 
